@@ -1,0 +1,123 @@
+<h2 class="icono-rojo">
+    <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skull</mat-icon>
+    Bienvenido a la fiesta de Halloween
+    <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skull</mat-icon>
+</h2>
+<form [formGroup]="formulario" (ngSubmit)="enviar()" class="form-group">
+    <div class="campo">
+        <mat-form-field >
+            <mat-label>Nombre</mat-label>
+            <input matInput placeholder="Ingresa tu nombre" id="nombre" formControlName="nombre" >
+        </mat-form-field>
+        @if(mostrarErrores && formulario.controls['nombre'].hasError('required')){
+            <p>
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skull</mat-icon>
+                El email da más miedo vacío, ¡rellénalo!
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skull</mat-icon>
+            </p>
+        }
+        @if(mostrarErrores && formulario.controls['nombre'].hasError('minlength')){
+            <p>
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">microbiology</mat-icon>
+                El nombre parece maldito… revisa el formato. El nombre tiene menos de 3 caracteres
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">microbiology</mat-icon>
+            </p>
+        }
+    </div>
+ 
+    <div class="campo">
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput placeholder="Ingresa tu email" id="email" formControlName="email" >
+        </mat-form-field>
+        @if(mostrarErrores && formulario.controls['email'].hasError('required')){
+            <p>
+                <mat-icon class="icono-rojo" >bug_report</mat-icon>
+                El email da más miedo vacío, ¡rellénalo!
+                <mat-icon class="icono-rojo" >bug_report</mat-icon>
+            </p>
+        }
+        @if(mostrarErrores && formulario.controls['email'].hasError('email')){
+            <p>
+                <mat-icon class="icono-rojo">heart_broken</mat-icon>
+                Ese correo parece maldito… revisa el formato
+                <mat-icon class="icono-rojo">heart_broken</mat-icon>
+            </p>
+        }
+    </div>
+
+    <div class="campo">
+        <mat-form-field>
+            <mat-label>Tipo de invitado:</mat-label>
+            <mat-select formControlName="tipoInvitado" placeholder="Elige tu inivitado...">
+                <mat-option value="humano">Humano</mat-option>
+                <mat-option value="fantasma">Fantasma</mat-option>
+                <mat-option value="vampiro">Vampiro</mat-option>
+                <mat-option value="bruja">Bruja</mat-option>
+            </mat-select>
+        </mat-form-field>
+        @if(mostrarErrores && formulario.controls['tipoInvitado'].hasError('required')){
+            <p>
+                <mat-icon class="icono-rojo" >report_problem</mat-icon>
+                 El tipo de invitado da más miedo vacío, ¡rellénalo!
+                <mat-icon class="icono-rojo" >report_problem</mat-icon>
+            </p>
+        }
+    </div>
+    
+    <div class="campo">
+        <mat-form-field>
+            <mat-label>Disfraz:</mat-label>
+            <input matInput placeholder="Ingresa tu disfraz" id="disfraz" formControlName="disfraz">
+        </mat-form-field>
+        @if(mostrarErrores && formulario.controls['disfraz'].hasError('required')){
+            <p>
+                <mat-icon class="icono-rojo">heart_broken</mat-icon>
+                El disfraz da más miedo vacío, ¡rellénalo!
+                <mat-icon class="icono-rojo" >heart_broken</mat-icon>
+            </p>
+        }
+     </div>
+
+    <div class="campo">
+        <mat-form-field>
+            <mat-label>Elige una fecha de llegada</mat-label>
+            <input matInput formControlName="fechaLlegada" [matDatepicker]="picker">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        @if(mostrarErrores && formulario.controls['fechaLlegada'].hasError('required')){
+            <p>
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skeleton</mat-icon>
+                El campo fecha es obligatorio
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skeleton</mat-icon>
+            </p>
+        }
+    </div>
+    <div class="campo">
+        <mat-checkbox class="example-margin"  formControlName="aceptaReglas" value="true">“Prometo no morder a los demás invitados”</mat-checkbox>
+        
+        @if(mostrarErrores && formulario.controls['aceptaReglas'].hasError('required')){
+            <p>
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">no_accounts</mat-icon>
+                Es obligatorio hacer la promesa
+                <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">no_accounts</mat-icon>
+            </p>
+        }
+    </div>
+    
+    <br>
+    <div>
+        <button type="submit" color="primary" matButton="filled" (click)="enviar()">Enviar</button>
+        <button type="submit" color="primary" matButton="elevated" (click)="resetear()">Resetear</button>
+    </div>
+        @if(mensajeExito) {
+        <h2 class="icono-rojo">
+            <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skull</mat-icon>
+                ¡Bienvenid@, {{this.formulario.get('nombre')?.value}}! Tu entrada para la fiesta se ha registrado con éxito.
+            <mat-icon class="icono-rojo" fontSet="material-symbols-rounded">skull</mat-icon>
+        </h2> 
+    }
+
+</form>
